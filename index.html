@@ -1,0 +1,95 @@
+<!doctype html><html lang="en-IE"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Maze Escape · Mukang</title>
+<style id="ep-menu-style">
+  .portfolio-link.ep-menu { z-index: 5; display:block; padding:0; color:#fffaf0; background:#04152ae8; font: 400 14px/1.35 "DM Sans", sans-serif; text-align:left; }
+  .ep-menu summary { list-style:none; display:flex; align-items:center; gap:9px; min-height:44px; padding:10px 17px; cursor:pointer; white-space:nowrap; border-radius:100px; }
+  .ep-menu summary::-webkit-details-marker { display:none; }
+  .ep-menu summary svg { color:#ffdda0; flex:none; }
+  .ep-menu .ep-chevron { margin-left:3px; transition:transform .18s ease; }
+  .ep-menu[open] .ep-chevron { transform:rotate(180deg); }
+  .ep-menu-panel { position:absolute; top:calc(100% + 10px); left:0; width:min(340px,calc(100vw - 32px)); max-height:min(65vh,460px); overflow:auto; overscroll-behavior:contain; padding:8px; border:1px solid #c6e4ff52; border-radius:18px; background:#061b32f5; box-shadow:0 12px 40px #0007; backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px); }
+  .ep-menu-panel a { display:block; color:#f5f8ff; text-decoration:none; padding:11px 12px; border-radius:10px; white-space:normal; }
+  .ep-menu-panel a:hover, .ep-menu-panel a[aria-current="page"] { color:#ffdda0; background:#ffffff12; }
+  .ep-menu-panel a.ep-sub { padding-left:28px; font-size:13px; }
+  .ep-menu summary:focus-visible, .ep-menu-panel a:focus-visible { outline:2px solid #ffdda0; outline-offset:-2px; }
+  @media(max-width:740px) { .topbar .portfolio-link.ep-menu { position:relative; padding:0; } .ep-menu summary { padding:8px 14px; } }
+  @media print { .portfolio-link.ep-menu { display:none; } }
+</style>
+<style>
+*{box-sizing:border-box}body{margin:0;color:ivory;background:radial-gradient(ellipse at 70% 40%,#114556,transparent 65%),#06172a;min-height:100vh;font:16px system-ui}header,main{width:min(94%,990px);margin:auto;display:flex;align-items:center;justify-content:space-between}header{padding:18px 0}.ep-menu{position:relative;border:1px solid #ffffff44;border-radius:28px}.ep-menu .ep-menu-panel{left:0;right:auto}a{color:inherit;text-decoration:none}header>a{font-size:14px}main{gap:5%;min-height:78vh}section{max-width:360px}small{color:#ffda92;letter-spacing:3px;font-weight:bold}h1{font:normal clamp(48px,7vw,90px)/.98 Georgia;margin:20px 0;letter-spacing:-.05em}em{color:#ffda92}p{line-height:1.55;color:#c3d8e5}canvas{width:min(52vw,66vh,540px);background:#05172c;border:1px solid #77c8cb66;padding:12px;border-radius:22px;box-shadow:0 25px 65px #00101e77;touch-action:none}button{background:#ffffff0c;color:inherit;font:600 15px system-ui;padding:12px 16px;border:1px solid #ffffff44;border-radius:24px;cursor:pointer;margin:3px}button:hover{border-color:white}#fresh{background:#ffda92;color:#10243a}output{display:block;color:#78f3dc;margin:18px 0;font-variant-numeric:tabular-nums}footer{text-align:center;padding:12px;color:#acc8d5;font-size:13px}
+@media(max-width:760px){main{flex-direction:column;text-align:center;justify-content:center;gap:12px}canvas{width:min(92vw,48vh)}h1{font-size:44px;margin:9px}p,output{margin:9px 0;font-size:14px}header{padding:10px 0}header>a{font-size:12px}}
+</style><header><details class="portfolio-link ep-menu" id="ep-menu">
+    <summary aria-label="ePortfolio Menu"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg> ePortfolio Menu <svg class="ep-chevron" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+    <div class="ep-menu-panel" role="navigation" aria-label="School ePortfolio pages">
+      <a href="https://sites.ptechireland-eportfolio.ie/mukang29/" target="_top" referrerpolicy="no-referrer">Welcome to My ePortfolio</a>
+      <a href="https://shimukang719-cell.github.io/shimukang719-cell/" target="_top" referrerpolicy="no-referrer">About Me</a>
+      <a href="https://shimukang719-cell.github.io/my-career/" target="_top" referrerpolicy="no-referrer">My Career</a>
+      <a href="https://sites.ptechireland-eportfolio.ie/mukang29/my-ptech-learning/" target="_top" referrerpolicy="no-referrer">My P-TECH Learning</a>
+      <a href="https://sites.ptechireland-eportfolio.ie/mukang29/skills-for-business/" target="_top" referrerpolicy="no-referrer" class="ep-sub">Skills for Business</a>
+      <a href="https://sites.ptechireland-eportfolio.ie/mukang29/skills-for-digital/" target="_top" referrerpolicy="no-referrer" class="ep-sub">Skills for Digital</a>
+      <a href="https://sites.ptechireland-eportfolio.ie/mukang29/reflections/" target="_top" referrerpolicy="no-referrer">Reflections</a>
+      <a href="https://sites.ptechireland-eportfolio.ie/mukang29/useful-things-and-other-learning/" target="_top" referrerpolicy="no-referrer">Useful Things and Other Learning</a>
+    </div>
+  </details><a href="https://sites.ptechireland-eportfolio.ie/mukang29/" target="_top">← Back to menu</a></header>
+<main><section><small>P-TECH / GAME DESIGN</small><h1>Maze <em>Escape</em></h1><p>Guide the mint dot to the golden star. Use the arrow keys, WASD or swipe on the maze.</p><output id="score"></output><button id="fresh">New maze</button><button onclick="reset()">↺ Restart</button></section><canvas width="900" height="900" aria-label="Maze from top left to bottom right"></canvas></main><footer>Mukang’s P-TECH ePortfolio · Built with HTML, CSS and JavaScript</footer>
+<script id="ep-menu-script">
+(() => {
+  const menu = document.getElementById('ep-menu');
+  if (!menu) return;
+  document.addEventListener('click', event => { if (!menu.contains(event.target)) menu.open = false; });
+  menu.addEventListener('keydown', event => {
+    event.stopPropagation();
+    if (event.key === 'Escape' && menu.open) { menu.open = false; menu.querySelector('summary').focus(); }
+  });
+  menu.addEventListener('wheel', event => event.stopPropagation(), {passive:true});
+})();
+</script>
+<script>
+const board=document.querySelector('canvas'),ctx=board.getContext('2d'),n=10,dirs=[1,n,-1,-n],score=document.querySelector('#score')
+let paths,pos,moves,trail,start,won
+function generate(){
+ paths=Array.from({length:n*n},()=>[])
+ let stack=[0]
+ while(stack.length){
+ let i=stack.at(-1),options=dirs.map(d=>i+d).filter(j=>paths[j]&&j!==0&&!paths[j].length&&Math.abs(i%n-j%n)<=1)
+ if(!options.length){stack.pop();continue}
+ let j=options[Math.floor(Math.random()*options.length)]
+ paths[i].push(j);paths[j].push(i);stack.push(j)
+ }
+ reset()
+}
+function reset(){pos=moves=start=0;trail=[0];won=false;draw();stats()}
+function stats(){score.textContent=(won?'Escaped!  ·  ':'')+moves+' moves  ·  '+(start?Math.floor((Date.now()-start)/1000):0)+' s'}
+function draw(){
+ let c=ctx;c.clearRect(0,0,900,900);c.lineCap='round'
+ paths.forEach((links,i)=>{
+ let x=i%n*90,y=Math.floor(i/n)*90
+ c.strokeStyle='#80b6c8';c.lineWidth=7;c.beginPath()
+ let corners=[[90,0],[90,90],[0,90],[0,0]]
+ corners.forEach(([a,b],k)=>{if(!links.includes(i+dirs[k])){let [u,v]=corners[(k+1)%4];c.moveTo(x+a,y+b);c.lineTo(x+u,y+v)}});c.stroke()
+ })
+ function dot(i,r,color){c.fillStyle=color;c.beginPath();c.arc(i%n*90+45,Math.floor(i/n)*90+45,r,0,7);c.fill()}
+ trail.forEach(i=>dot(i,7,'#418f90'))
+ c.shadowBlur=22;c.shadowColor=c.fillStyle='#ffda92';c.font='58px sans-serif';c.textAlign='center';c.fillText('★',855,875)
+ c.shadowColor='#66ffe1';dot(pos,24,'#66ffe1');c.shadowBlur=0
+}
+function move(d){
+ if(won||!paths[pos].includes(pos+d))return
+ if(!start)start=Date.now()
+ pos+=d;moves++;trail.at(-2)===pos?trail.pop():trail.push(pos)
+ won=pos===n*n-1;draw();stats()
+}
+document.onkeydown=e=>{
+ let d={arrowright:1,d:1,arrowdown:n,s:n,arrowleft:-1,a:-1,arrowup:-n,w:-n}[e.key.toLowerCase()]
+ if(d&&!e.metaKey&&!e.ctrlKey&&!e.altKey){e.preventDefault();move(d)}
+}
+let x,y
+board.onpointerdown=e=>{board.setPointerCapture(e.pointerId);x=e.clientX;y=e.clientY}
+board.onpointermove=e=>{
+ if(!board.hasPointerCapture(e.pointerId))return
+ let a=e.clientX-x,b=e.clientY-y
+ if(Math.max(Math.abs(a),Math.abs(b))<board.clientWidth/14)return
+ move(Math.abs(a)>Math.abs(b)?Math.sign(a):Math.sign(b)*n);x=e.clientX;y=e.clientY
+}
+document.querySelector('#fresh').onclick=generate
+setInterval(()=>{if(start&&!won)stats()},250);generate()
+</script></html>
