@@ -30,7 +30,7 @@
       <a href="https://sites.ptechireland-eportfolio.ie/mukang29/useful-things-and-other-learning/" target="_top" referrerpolicy="no-referrer">Useful Things and Other Learning</a>
     </div>
   </details><a href="https://sites.ptechireland-eportfolio.ie/mukang29/" target="_top">← Back to menu</a></header>
-<main><section><small>P-TECH / GAME DESIGN</small><h1>Maze <em>Escape</em></h1><p>Guide the mint dot to the golden star. Use the arrow keys, WASD or swipe on the maze.</p><output id="score"></output><button id="fresh">New maze</button><button onclick="reset()">↺ Restart</button></section><canvas width="900" height="900" aria-label="Maze from top left to bottom right"></canvas></main><footer>Mukang’s P-TECH ePortfolio · Built with HTML, CSS and JavaScript</footer>
+<main><section><small>P-TECH / GAME DESIGN</small><div id="level" style="color:#78f3dc;margin-top:12px;font-weight:700"></div><progress aria-label="Levels cleared" max="10" style="width:100%;height:8px;accent-color:#78f3dc"></progress><h1>Maze <em>Escape</em></h1><p>Guide the mint dot to the golden star. Use the arrow keys, WASD or swipe on the maze.</p><output id="score"></output><button id="fresh">New maze</button><button onclick="reset()">↺ Restart</button></section><canvas width="900" height="900" aria-label="Maze from top left to bottom right"></canvas></main><footer>Mukang’s P-TECH ePortfolio · Built with HTML, CSS and JavaScript</footer>
 <script id="ep-menu-script">
 (() => {
   const menu = document.getElementById('ep-menu');
@@ -44,21 +44,53 @@
 })();
 </script>
 <script>
-const board=document.querySelector('canvas'),ctx=board.getContext('2d'),n=10,dirs=[1,n,-1,-n],score=document.querySelector('#score')
+const board=document.querySelector('canvas'),ctx=board.getContext('2d'),score=document.querySelector('#score')
+const fresh=document.querySelector('#fresh'),total=10
+let level=1,n,dirs
+try{let saved=Number(localStorage.getItem('mazeLevel'));if(Number.isInteger(saved)&&saved>=1&&saved<=total)level=saved}catch{}
 let paths,pos,moves,trail,start,won
 function generate(){
+ n=6+level
+ dirs=[1,n,-1,-n]
+ board.width=board.height=n*90
+ // Each board is a tree. Accept only the target distance for this level.
+ const target=2*Math.floor(n*n/5)
+ for(let attempt=0;attempt<120;attempt++){
+ let depth=[0]
  paths=Array.from({length:n*n},()=>[])
  let stack=[0]
  while(stack.length){
  let i=stack.at(-1),options=dirs.map(d=>i+d).filter(j=>paths[j]&&j!==0&&!paths[j].length&&Math.abs(i%n-j%n)<=1)
  if(!options.length){stack.pop();continue}
  let j=options[Math.floor(Math.random()*options.length)]
- paths[i].push(j);paths[j].push(i);stack.push(j)
+ depth[j]=depth[i]+1;paths[i].push(j);paths[j].push(i);stack.push(j)
+ }
+ if(depth[n*n-1]===target){reset();return}
+ }
+ // Guaranteed fallback: add two steps per downward detour, then grow branches.
+ paths=Array.from({length:n*n},()=>[])
+ let route=[0],extra=target/2-(n-1)
+ for(let col=0;col<n-1;col+=2){
+ let h=Math.min(extra,n-1);extra-=h
+ for(let row=1;row<=h;row++)route.push(row*n+col)
+ for(let row=h;row>=0;row--)route.push(row*n+col+1)
+ if(col+2<n)route.push(col+2)
+ }
+ for(let row=1;row<n;row++)route.push(row*n+n-1)
+ function join(i,j){paths[i].push(j);paths[j].push(i)}
+ for(let k=1;k<route.length;k++)join(route[k-1],route[k])
+ for(let i of route)for(let d of dirs){
+ let j=i+d
+ if(paths[j]&&!paths[j].length&&Math.abs(i%n-j%n)<=1){join(i,j);route.push(j)}
  }
  reset()
 }
-function reset(){pos=moves=start=0;trail=[0];won=false;draw();stats()}
-function stats(){score.textContent=(won?'Escaped!  ·  ':'')+moves+' moves  ·  '+(start?Math.floor((Date.now()-start)/1000):0)+' s'}
+function reset(){pos=moves=start=0;trail=[0];won=false;fresh.textContent='New maze';updateLevel();draw();stats()}
+function updateLevel(){
+ document.querySelector('#level').textContent='Level '+level+' / '+total+'   ·   '+n+' × '+n
+ document.querySelector('progress').value=level-1+Number(won)
+}
+function stats(){score.textContent=(won?(level===total?'All 10 cleared! · ':'Level cleared! · '):'')+moves+' moves  ·  '+(start?Math.floor((Date.now()-start)/1000):0)+' s'}
 function draw(){
  let c=ctx;c.clearRect(0,0,900,900);c.lineCap='round'
  paths.forEach((links,i)=>{
@@ -69,14 +101,20 @@ function draw(){
  })
  function dot(i,r,color){c.fillStyle=color;c.beginPath();c.arc(i%n*90+45,Math.floor(i/n)*90+45,r,0,7);c.fill()}
  trail.forEach(i=>dot(i,7,'#418f90'))
- c.shadowBlur=22;c.shadowColor=c.fillStyle='#ffda92';c.font='58px sans-serif';c.textAlign='center';c.fillText('★',855,875)
+ c.shadowBlur=22;c.shadowColor=c.fillStyle='#ffda92';c.font='58px sans-serif';c.textAlign='center';c.fillText('★',n*90-45,n*90-25)
  c.shadowColor='#66ffe1';dot(pos,24,'#66ffe1');c.shadowBlur=0
 }
 function move(d){
  if(won||!paths[pos].includes(pos+d))return
  if(!start)start=Date.now()
  pos+=d;moves++;trail.at(-2)===pos?trail.pop():trail.push(pos)
- won=pos===n*n-1;draw();stats()
+ won=pos===n*n-1
+ if(won){
+ fresh.textContent=level===total?'Play again ↻':'Next level →'
+ updateLevel()
+ try{localStorage.setItem('mazeLevel',level%total+1)}catch{}
+ }
+ draw();stats()
 }
 document.onkeydown=e=>{
  let d={arrowright:1,d:1,arrowdown:n,s:n,arrowleft:-1,a:-1,arrowup:-n,w:-n}[e.key.toLowerCase()]
@@ -87,9 +125,13 @@ board.onpointerdown=e=>{board.setPointerCapture(e.pointerId);x=e.clientX;y=e.cli
 board.onpointermove=e=>{
  if(!board.hasPointerCapture(e.pointerId))return
  let a=e.clientX-x,b=e.clientY-y
- if(Math.max(Math.abs(a),Math.abs(b))<board.clientWidth/14)return
+ if(Math.max(Math.abs(a),Math.abs(b))<Math.max(14,board.clientWidth/(n+4)))return
  move(Math.abs(a)>Math.abs(b)?Math.sign(a):Math.sign(b)*n);x=e.clientX;y=e.clientY
 }
-document.querySelector('#fresh').onclick=generate
+fresh.onclick=()=>{
+ if(won)level=level%total+1
+ try{localStorage.setItem('mazeLevel',level)}catch{}
+ generate()
+}
 setInterval(()=>{if(start&&!won)stats()},250);generate()
 </script></html>
